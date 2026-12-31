@@ -398,8 +398,9 @@ function moveCat(x) {
 function resize() {
   const oldWidth = width;
   const oldHeight = height;
-  width = field.clientWidth;
-  height = field.clientHeight;
+  if (!canvas.clientWidth || !canvas.clientHeight) return;
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
   pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(width * pixelRatio);
   canvas.height = Math.round(height * pixelRatio);
@@ -545,6 +546,7 @@ function celebrateRecord(isRecord) {
 
 function finish() {
   if (state !== "playing") return;
+  resetSteering();
   state = "result";
   byId("mission-toast").hidden = true;
   byId("power-hud").hidden = true;
@@ -644,6 +646,7 @@ function start() { return beginSession(); }
 
 function pauseGame() {
   if (state !== "playing") return;
+  resetSteering();
   pausedAt = performance.now();
   state = "paused";
   cancelAnimationFrame(animationId);
@@ -726,18 +729,45 @@ byId("return-title").addEventListener("click", () => {
   byId("start").focus({ preventScroll: true });
 });
 
-function handlePointer(event) {
-  if (state !== "playing" || !event.isPrimary || !Number.isFinite(event.clientX)) return;
-  const rect = canvas.getBoundingClientRect();
-  moveCat(event.clientX - rect.left);
+// The field includes the HUD and the thumb strip. Only one pointer steers.
+let steeringId = null;
+function resetSteering(event) {
+  if (steeringId === null || (event && event.pointerId !== steeringId)) return;
+  const id = steeringId;
+  steeringId = null;
+  if (field.hasPointerCapture(id)) field.releasePointerCapture(id);
 }
-
-canvas.addEventListener("pointerdown", (event) => {
-  if (state !== "playing" || !event.isPrimary || !Number.isFinite(event.clientX)) return;
-  if (event.pointerType !== "mouse") canvas.setPointerCapture(event.pointerId);
-  handlePointer(event);
+function steer(event) {
+  if (state !== "playing" || !Number.isFinite(event.clientX)) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width > 0) moveCat((event.clientX - rect.left) * width / rect.width);
+}
+field.addEventListener("pointerdown", event => {
+  if (state !== "playing" || steeringId !== null || !event.isPrimary || event.button !== 0) return;
+  steeringId = event.pointerId;
+  if (event.cancelable) event.preventDefault();
+  try { field.setPointerCapture(steeringId); } catch { /* window listeners also track uncaptured moves */ }
+  steer(event);
 });
-canvas.addEventListener("pointermove", handlePointer);
+window.addEventListener("pointermove", event => {
+  if (event.pointerId === steeringId ||
+      (steeringId === null && event.pointerType === "mouse" && field.contains(event.target))) steer(event);
+});
+for (const type of ["pointerup", "pointercancel"]) window.addEventListener(type, resetSteering, true);
+field.addEventListener("lostpointercapture", resetSteering);
+window.addEventListener("pagehide", () => { resetSteering(); pauseGame(); });
+window.addEventListener("orientationchange", () => { resetSteering(); requestAnimationFrame(resize); });
+window.visualViewport?.addEventListener("resize", resize);
+
+// Safari can dispatch gesture events independently of Pointer Events.
+// Never cancel native interaction in the pause dialog or other screens.
+function preventPlayGesture(event) {
+  if (state === "playing" && event.cancelable) event.preventDefault();
+}
+for (const type of ["touchstart", "touchmove", "touchend", "gesturestart", "gesturechange", "gestureend",
+                    "dblclick", "contextmenu", "selectstart", "dragstart"]) {
+  document.addEventListener(type, preventPlayGesture, { capture: true, passive: false });
+}
 window.addEventListener("keydown", (event) => {
   if (state !== "playing" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
@@ -755,4 +785,4 @@ document.addEventListener("visibilitychange", () => {
   if (unsavedRounds.length) void retryPendingRounds();
   else if (state !== "playing") void startSaveProtection();
 });
-new ResizeObserver(resize).observe(field);
+new ResizeObserver(resize).observe(canvas);

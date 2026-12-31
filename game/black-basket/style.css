@@ -792,3 +792,127 @@ button, select, summary, input[type="file"] { touch-action: manipulation; }
 .access-guide { text-align: center; }
 .access-guide canvas { width: 200px; height: 160px; margin: 0 auto; }
 .access-guide h1 { font-size: clamp(25px, 7vw, 40px); }
+
+/* Mobile layout 2.5 */
+:root { --ink: #41312b; --accent:#a63555; --tint:#ffebeb; --line:#e7c7bb; --sea:#16645e; --track:#f47889; --wave:#d6eeee; }
+button, select, summary, input[type=file] { min-inline-size:44px !important; min-block-size:44px !important; }
+summary { align-content:center; }
+input, textarea, select, .collection-filters select, .code-input { font-size:16px; }
+.app { padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right)); }
+#common-header { padding-top:max(10px,env(safe-area-inset-top)); margin-top:calc(-1 * max(10px,env(safe-area-inset-top))); margin-bottom:12px; }
+.header-player #level { color:var(--accent); font-size:19px; }
+.header-player #rank,.header-player #active-title,.header-save,#common-header #xp-label { font-size:12px; color:var(--ink); }
+.header-save { color:var(--sea); }
+.header-xp progress { height:10px; border-radius:10px; overflow:hidden; accent-color:var(--sea); }
+.header-xp progress::-webkit-progress-value { background:var(--sea); border-radius:10px; }
+.title .eyebrow { display:none; }
+.title h1 span,.result-card .total strong { color:var(--accent); }
+.title .intro { font-size:14px; color:var(--ink); }
+.title { margin:8px 0 12px; }
+#menu .best,.stage-card strong,.collection-card strong { font-size:15px; color:var(--ink); }
+.stage-card small,.fish-entry small,.collection-filters label,.bottom-nav button { font-size:12px; color:var(--ink); }
+.stage-card:disabled { opacity:1; background:#f7f2ec; }
+.stage-card:disabled canvas { opacity:.65; }
+.stage-card[aria-pressed=true] { border-color:var(--accent); background:var(--tint); }
+.stage-card { flex-basis:clamp(104px,30vw,138px); border-radius:16px; }
+#start,#replay { border-radius:22px; background:var(--accent); color:white; border:0; box-shadow:0 4px 0 var(--ink); }
+#start:active,#replay:active { transform:translateY(2px); box-shadow:0 2px 0 var(--ink); }
+.bottom-nav { padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)); }
+.bottom-nav button[aria-current=page] { color:var(--accent); background:var(--tint); }
+#save-indicator:not(.save-error) { pointer-events:none; }
+#common-header:not([hidden]) ~ #save-indicator:not(.save-error) { display:none; }
+.collection-filters { background:var(--tint); padding:10px; border-radius:16px; }
+.collection-filters select { width:100%; min-width:0; padding-inline:7px; }
+.collection-card { background:#fffefa; border-color:var(--line); }
+.collection-card:has(.new-badge:not([hidden])) { border:2px solid var(--accent); }
+.fish-entry { color:var(--ink); }
+.finished #field { height:calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height:280px; max-height:760px; }
+.result { background:color-mix(in srgb,var(--wave) 86%,transparent); padding:10px; }
+.result-card { width:min(100%,350px); border-color:var(--line); border-radius:26px; padding:16px; }
+.result-card .total { background:var(--tint); padding:6px; border-radius:16px; margin:6px 0; font-size:15px; }
+.result-card .total strong { font-size:36px; }
+.result-card dl { font-size:14px; color:var(--ink); }
+.result-card dt { color:var(--ink); }
+.result-back { border-radius:18px; }
+html:has(body.playing) { overscroll-behavior:none; overflow:hidden; }
+body.playing { background:var(--wave); min-height:0; height:100vh; height:100dvh; }
+body.playing .app { height:100%; padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); }
+body.playing #field {
+  --bar:68px; --strip:34px;
+  height:100%; max-height:none; min-height:0; margin:0; border:none; box-shadow:none;
+  touch-action:none; overscroll-behavior:none; border-radius:23px;
+  background:var(--wave); display:flex; flex-direction:column;
+}
+.playing #field, .playing #field * { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; touch-action:none; }
+.playing #scene { height:calc(100% - var(--bar) - var(--strip)); flex:none; width:100%; }
+.playing #field::after { content:"‹　左右になぞって移動　›"; color:var(--sea); background:#fffdf7; text-align:center; font-size:13px; font-weight:750; line-height:var(--strip); pointer-events:none; }
+.playing #instruction { display:none; }
+.playing #hud { position:static; order:-1; flex:none; height:var(--bar); display:grid; grid-template-columns:1fr 1.12fr 1fr; align-items:center; color:var(--ink); background:#fffdf7; }
+#hud div { min-width:0; padding:0; border:0; background:transparent; line-height:1.1; }
+#hud div span { font-size:13px; }
+#hud strong { font-size:clamp(26px,7.7vw,34px); color:var(--sea); }
+#hud #time { color:var(--accent); }
+#hud small { font-size:13px; }
+#hud #play-stage { position:static; transform:none; grid-area:1/2; max-width:100%; font-size:13px; padding:6px 2px; background:var(--tint); color:var(--accent); border-radius:14px; }
+.playing #power-hud { top:calc(var(--bar) + 4px); }
+.playing #save-indicator:not(.save-error) { display:none; }
+@media (max-height:700px) {
+  body:not(.playing):not(.finished) #field { height:clamp(135px,25svh,175px); }
+  .title { margin:4px 0 6px; } .title h1 { font-size:28px; }
+  .stage-cards { margin-top:6px; padding-bottom:3px; }
+  .stage-card canvas { height:30px; }
+  #menu #start { margin-top:5px; min-height:48px; }
+  #menu .best { margin-top:7px; }
+  .result-card { padding:10px; }
+}
+@media (max-height:480px) {
+  body.playing #field { --bar:42px; --strip:0px; }
+  .playing #field::after { display:none; }
+  #hud div span { display:inline; margin-right:5px; }
+  #hud strong { font-size:22px; }
+}
+@media (max-width:355px) {
+  .header-save { max-width:72px; font-size:11px; }
+  .bottom-nav button { font-size:11px; }
+  #hud #play-stage { font-size:12px; }
+}
+
+:root { --ink:#332945; --accent:#67428c; --tint:#efe7fb; --line:#cebbe5; --sea:#414570; --wave:#d8d6ef; }
+
+/* Aquarium 2.5.1: size the tank with the remaining space, including safe areas. */
+body:has(#aquarium-dialog[open]) .app {
+  height:100vh; height:100dvh; display:flex; flex-direction:column;
+  padding: max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));
+}
+body:has(#aquarium-dialog[open]) #common-header { margin:0; padding:2px 4px 6px; position:static; }
+body:has(#aquarium-dialog[open]) .header-player #level { font-size:15px; }
+body:has(#aquarium-dialog[open]) .header-xp { margin-top:0; }
+body:has(#aquarium-dialog[open]) .header-xp progress { height:7px; }
+body:has(#aquarium-dialog[open]) .header-xp #xp-label { font-size:11px; }
+#aquarium-dialog.main-tab[open] { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; gap:6px; }
+#aquarium-dialog .aquarium-header { margin:0; min-height:44px; }
+.aquarium-header>div { display:flex; gap:9px; align-items:center; }
+#aquarium-title { font-size:clamp(16px,4.6vw,20px); color:var(--ink); display:flex; align-items:center; gap:5px; }
+#aquarium-count { padding:4px 8px; border-radius:14px; font-size:13px; margin:0; color:var(--accent); background:var(--tint); font-weight:800; }
+#view-aquarium { background:var(--sea); color:white; border-radius:17px; padding:0 14px; font-size:14px; font-weight:800; }
+#aquarium-tank { flex:1 1 0; min-height:155px; max-height:none; height:auto; border:0; border-radius:22px; isolation:isolate; touch-action:none; overscroll-behavior:contain; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#aquarium-canvas { position:absolute; inset:0; touch-action:none; }
+#aquarium-background-name { top:9px; background:#ffffffdf; color:var(--ink); font-size:12px; }
+#aquarium-dialog .aquarium-tip { display:none; }
+#aquarium-dialog .aquarium-status { order:1; margin:0; text-align:center; color:var(--ink); font-weight:700; font-size:13px; line-height:20px; min-height:20px; }
+#aquarium-dialog:not(.viewing) .aquarium-status:empty { display:block; }
+#aquarium-dialog .aquarium-status:empty::before { content:"魚をタップして、ごあいさつ！"; }
+#aquarium-dialog .aquarium-controls { order:2; margin:0; gap:6px; }
+#aquarium-dialog .aquarium-controls button { min-height:58px; margin:0; background:white; color:var(--sea); border:1px solid var(--line); box-shadow:0 2px 0 var(--line); border-radius:15px; font-size:clamp(12px,3.4vw,15px); padding:4px 0; gap:3px; }
+#aquarium-dialog #feed-aquarium { background:var(--accent); color:white; border-color:transparent; }
+#aquarium-dialog #feed-aquarium:disabled { background:var(--tint); color:var(--ink); }
+#feed-aquarium:enabled .ui-icon { filter:brightness(0) invert(1); }
+body.ui-viewing:has(#aquarium-dialog[open]) .app { padding:0; width:100%; }
+body.ui-viewing #aquarium-tank { border-radius:0; }
+#aquarium-dialog.viewing :is(.aquarium-header,#aquarium-background-name,.aquarium-status,.aquarium-controls),
+.ui-viewing #save-indicator { display:none !important; }
+@media (max-height:480px) {
+  body:has(#aquarium-dialog[open]) #common-header, #aquarium-dialog:not(.viewing) .aquarium-status:empty { display:none; }
+  #aquarium-dialog .aquarium-controls button { min-height:46px; flex-direction:row; }
+  #aquarium-dialog #aquarium-tank { min-height:95px; }
+}
